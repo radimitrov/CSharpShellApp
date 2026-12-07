@@ -40,9 +40,9 @@ echo "=== Configuring the recipe ==="
 
 # The NDK path and the arch list. Anchored replacements rather than sed over the whole file, so a
 # recipe that has moved on fails here rather than silently building with the wrong toolchain.
-grep -q '^NDK=' config || { echo "config no longer declares NDK; the recipe has changed." >&2; exit 1; }
-grep -q '^ARCHS=' config || { echo "config no longer declares ARCHS; the recipe has changed." >&2; exit 1; }
-grep -q '^	else API=21$' config || { echo "config no longer sets API=21 for the 64-bit archs; the recipe has changed." >&2; exit 1; }
+grep -q '^NDK=' config || {  "config no longer declares NDK; the recipe has changed." >&2; exit 1; }
+grep -q '^ARCHS=' config || {  "config no longer declares ARCHS; the recipe has changed." >&2; exit 1; }
+grep -q '^	else API=21$' config || {  "config no longer sets API=21 for the 64-bit archs; the recipe has changed." >&2; exit 1; }
 
 sed -i "s|^NDK=.*|NDK=\"$NDK_HOME\"|" config
 sed -i "s|^ARCHS=.*|ARCHS='aarch64 x86_64'|" config
